@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f7f7f7;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            background-color: #007BFF;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>🔍 Search Result</h2>
+
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td><strong>Name</strong></td><td>{{ name }}</td></tr>
+        <tr><td><strong>Phone</strong></td><td>{{ phone }}</td></tr>
+        <tr><td><strong>Source</strong></td><td>{{ source }}</td></tr>
+        <tr><td><strong>Redis Lookup Time</strong></td><td>{{ redis_time }} sec</td></tr>
+        {% if db_time %}
+        <tr><td><strong>DB Lookup Time</strong></td><td>{{ db_time }} sec</td></tr>
+        {% endif %}
+        <tr><td><strong>🔁 Search Count</strong></td><td>{{ search_count }}</td></tr>
+    </table>
+
+    <a href="/">⬅️ Go Back</a>
+</body>
+</html>

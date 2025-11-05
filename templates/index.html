@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add & Search User</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f8f9fa;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .buttons {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Add User</h2>
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="Enter name" required>
+        <input type="text" name="phone" placeholder="Enter phone" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <hr>
+
+    <h2>Search User</h2>
+    <form action="/search" method="post">
+        <input type="text" name="name" placeholder="Enter name to search" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="buttons">
+        <h3>📦 View Stored Data</h3>
+        <a href="/show_db"><button type="button">Show PostgreSQL Data</button></a>
+        <a href="/show_redis"><button type="button">Show Redis Cache</button></a>
+    </div>
+</body>
+</html>

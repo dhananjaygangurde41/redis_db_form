@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ source }} Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f7f7f7;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        a, button {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: white;
+            background-color: #007BFF;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        a:hover, button:hover {
+            background-color: #0056b3;
+        }
+        .clear-btn {
+            background-color: #dc3545;
+        }
+        .clear-btn:hover {
+            background-color: #b52a36;
+        }
+    </style>
+</head>
+<body>
+    <h2>{{ source }}</h2>
+
+    {% if show_ttl %}
+    <a href="/clear_redis" class="clear-btn">🗑️ Clear All Redis Cache</a>
+    {% endif %}
+
+    {% if data %}
+    <table>
+        <tr>
+            <th>Name / Key</th>
+            <th>Phone / Value</th>
+            {% if show_ttl %}
+            <th>TTL</th>
+            <th>Actions</th>
+            {% endif %}
+        </tr>
+        {% for item in data %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            {% if show_ttl %}
+            <td>{{ item[2] }}</td>
+            <td>
+                <a href="/delete_redis_key/{{ item[0] }}" class="clear-btn">❌ Delete</a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No data found in {{ source }}.</p>
+    {% endif %}
+
+    <a href="/">⬅️ Go Back</a>
+</body>
+</html>
